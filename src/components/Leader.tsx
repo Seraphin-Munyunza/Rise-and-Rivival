@@ -25,7 +25,7 @@ export default function Loader() {
     >
       <div className={`flex flex-col items-center transition duration-1000 ease-in-out starting:scale-95 starting:opacity-0 motion-reduce:transition-none ${leaving ? "-translate-y-6 opacity-0" : "opacity-100"}`}>
       <p className="font-[Cinzel,serif] text-3xl font-semibold text-[#0b3d2e] transition duration-1000 md:text-5xl starting:translate-y-3 starting:opacity-0">
-        Rise &amp; Revival
+        Rise in Revival
       </p>
       <blockquote className="mt-5 max-w-[38ch] transition delay-300 duration-1000 starting:opacity-0">
         <p className="italic">“Won’t you revive us again, so your people can rejoice in you?”</p>
