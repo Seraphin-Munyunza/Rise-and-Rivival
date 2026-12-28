@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FaArrowRight, FaClock, FaLocationDot } from "react-icons/fa6";
+import {  FaClock, FaLocationDot } from "react-icons/fa6";
 import ContactBranch from "./ContactBranch";
 
 const locations = [
