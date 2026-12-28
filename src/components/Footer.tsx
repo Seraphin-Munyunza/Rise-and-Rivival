@@ -2,9 +2,9 @@ import { useState } from "react";
 import { FaArrowUp, FaCheck, FaCopy } from "react-icons/fa6";
 
 const branches = [
-  { id: "usa", name: "United States", service: "Sundays at 10:00 AM" },
-  { id: "uganda", name: "Uganda", service: "Sundays at 9:00 AM" },
-  { id: "malawi", name: "Malawi", service: "Sundays at 9:30 AM" },
+  { id: "usa", name: "United States", service: "Sundays at 9:00 PM (EST)" },
+  { id: "uganda", name: "Uganda", service: "Saturday at 10:00 PM" },
+  { id: "malawi", name: "Malawi", service: "Sundays at 3:30 PM" },
 ];
 
 const links = [

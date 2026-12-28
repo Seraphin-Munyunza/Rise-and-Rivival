@@ -72,8 +72,7 @@ export default function MissionVision() {
 
         <Card title="Vision" image="/about/vision.jpg">
           <p className="leading-relaxed">
-            To see lives transformed through the power of Jesus Christ and to raise a generation
-            living fully for God’s glory.
+             To see lives transformed through the word of  GOD and Prayes  <br />PSALMS 85:6
           </p>
         </Card>
 

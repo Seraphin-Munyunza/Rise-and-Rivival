@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { FaArrowRight, FaClock, FaLocationDot } from "react-icons/fa6";
+import ContactBranch from "./ContactBranch";
 
 const locations = [
   {
@@ -7,37 +8,44 @@ const locations = [
     name: "United States",
     short: "USA",
     address: "United States Branch",
+    phone: "+1 000 000 0000", 
     intro:
       "A community of believers committed to worship, spiritual growth, and sharing the love of Christ. Join us as we build faith, strengthen families, and impact our communities through the Gospel.",
+    
+
     activities: [
-      ["Worship", "Sunday Worship Service", "Every Sunday · 10:00 AM", "A time of worship, biblical teaching, prayer, and fellowship."],
-      ["Prayer", "Midweek Prayer Meeting", "Every Wednesday · 7:00 PM", "An evening dedicated to intercession and seeking God’s presence."],
-      ["Youth", "Youth Fellowship", "Every Saturday · 4:00 PM", "A gathering designed to equip young people to grow in faith."],
-    ],
+  ["Bible Study", "Bible Study", "Every Monday, Tuesday, Wednesday & Thursday · 9:00 PM (EST)", "Study God’s Word together from Monday to Thursday."],
+  ["Prayer", "Friday Prayer", "Every Friday · 9:00 PM (EST)", "An evening of prayer, seeking God together."],
+  ["Teaching", "Biblical Teaching", "Every Saturday & Sunday · 9:00 PM (EST)", "Weekend teaching from the Word of God."],
+  ["Fasting", "Monthly Fasting & Prayer", "Thu, Fri & Sat · Beginning and end of every month", "Three days of fasting and prayer, with morning prayer at 7:00 AM (EST)."],
+],
     leaders: [
-      ["Pastor Kalonji Matamba", "Founder and CEO ", "Passionate about teaching God’s Word and developing Christian communities.", "/CEO.jpeg"],
-      ["Esperance ", "President", "Committed to leading people into meaningful worship.", "/President_USA.jpeg"],
-      ["Meshac ", "Vice-President", "Committed to leading people into meaningful worship.", "/vice_USA_1.jpeg"],
-      ["Deborah ", "consolor", "Committed to leading people into meaningful worship.", "/Adviser_USA.jpeg"],
-      ["Sophia ", "Secretaary", "Committed to leading people into meaningful worship.", "/secretary.jpeg"],
-      ["Sister ", "tresurer", "Committed to leading people into meaningful worship.", "/Treasurer_USA1.jpeg"],
-    ],
+  ["Pastor Kalonji Matamba", "Founder and CEO", "Sets the ministry’s vision, guides its direction and oversees its leadership.", "/CEO.jpeg"],
+  ["Ma Esperance", "President", "Leads the leadership team, chairs meetings and ensures decisions are carried out.", "/President_USA.jpeg"],
+  ["Emmanuel Shumbana", "Vice-President", "Supports the President and takes on their duties in their absence.", "/vice_USA_1.jpeg"],
+  ["Ma Deborah", "Counsellor", "Offers guidance, prayerful support and advice to members and leaders.", "/Adviser_USA.jpeg"],
+  ["Ma Sophia", "Secretary", "Keeps records and minutes, handles correspondence and shares announcements.", "/secretary.jpeg"],
+  ["Ma Angelani", "Treasurer", "Manages the ministry’s funds, keeps financial records and reports on them.", "/Treasurer_USA1.jpeg"],
+],
   },
   {
     id: "uganda",
     name: "Uganda",
     short: "UGANDA",
     address: "Uganda Branch · Kampala",
+    phone: "+256 766671906", 
     intro:
       "Rooted in faith and driven by a vision for revival, our Uganda branch is committed to transforming lives through prayer, worship, discipleship, and community outreach.",
-    activities: [
-      ["Worship", "Sunday Celebration Service", "Every Sunday · 10:00 PM", "Experience inspiring worship, biblical teaching, and a welcoming church family."],
-      ["Prayer", "Wednesday Prayer Gathering", "Every Wednesday · 10:00 PM", "Come together in prayer for families, communities, and nations."],
-      ["Bible study", "Community Outreach", "Every Saturday · 10:00 PM", "Sharing God’s love through evangelism and service to our communities."],
-    ],
+    
+activities: [
+  // ["Worship", "Sunday Celebration Service", "Every Sunday · 10:00 PM", "Experience inspiring worship, biblical teaching, and a welcoming church family."],
+  ["Bible study", "Bible Study", "Every Monday, Wednesday & Saturday · 10:00 PM", "Study God’s Word together and grow in understanding."],
+  ["Prayer", "Friday Prayer Gathering", "Every Friday · 10:00 PM", "Come together in prayer for families, communities, and nations."],
+],
+
     leaders: [
-      ["Apotre PAPY", "Branch Pastor", "Dedicated to raising disciples and building a strong foundation of faith.", "/locations/leader-placeholder.svg"],
-      ["Grace Namusoke", "Ministry Coordinator", "Passionate about serving people and supporting spiritual growth.", "/locations/leader-placeholder.svg"],
+      ["Apotre Djafari", "Branch President", "Dedicated to raising disciples and building a strong foundation of faith.", "/djaphar.jpeg"],
+      ["Seraphin", "Vice-President ", "Passionate about serving people and supporting spiritual growth.", "/sera.jpg"],
     ],
   },
   {
@@ -45,16 +53,17 @@ const locations = [
     name: "Malawi",
     short: "MALAWI",
     address: "Malawi Branch",
+    phone: "+265 889200811", 
     intro:
       "Our Malawi branch exists to see lives transformed by the power of the Gospel. Through worship, prayer, discipleship, and community engagement, we are building a generation rooted in Christ.",
     activities: [
-      ["Worship", "Sunday Worship", "Every Monday· 9:30 AM", "A time of worship, biblical teaching, and fellowship."],
-      ["Prayer", "Evening of Prayer", "Every Thursday · 6:00 PM", "An opportunity to seek God together through prayer and encouragement."],
-      ["Discipleship", "Bible Study Fellowship", "Every Saturday · 3:00 PM", "Explore Scripture together and deepen your understanding of God’s Word."],
+      ["Bible study", "Bible study and Teaching", "Every Sunday· 3:30 PM", "A time of worship, biblical teaching, and fellowship."],
+      ["Bible study", "Bible study and Teaching", "Every Friday · 3:30 PM", "A time of worship, biblical teaching, and fellowship."],
+      // ["Discipleship", "Bible Study Fellowship", "Every Saturday · 3:00 PM", "Explore Scripture together and deepen your understanding of God’s Word."],
     ],
     leaders: [
       ["Pastor Aron", "Branch Pastor", "Committed to preaching the Gospel and nurturing a community grounded in truth.", "/president_Malawi.jpeg"],
-      ["Frere Meschac ", "Prayer Coordinator", "Passionate about intercession and helping believers develop a prayer life.", "/vice_President_Malawi1.jpeg"],
+      ["Frere Meschac ", "Vice President", "Passionate about intercession and helping believers develop a prayer life.", "/vice_President_Malawi1.jpeg"],
     ],
   },
 ];
@@ -135,6 +144,21 @@ export default function Locations() {
                 );
               })}
             </div>
+            {location.activities.map((a, i) =>
+  week.some((day) => a[2].includes(day)) ? null : (
+    <button
+      key={a[1]}
+      type="button"
+      aria-pressed={selected === i}
+      onClick={() => setSelected(i)}
+      className={`w-full cursor-pointer border-t border-[#d4af37]/25 py-4 text-sm ${
+        selected === i ? "bg-[#d4af37] font-bold text-[#111]" : "text-[#d4af37]"
+      }`}
+    >
+      {a[1]}
+    </button>
+  ),
+)}
 
             <div aria-live="polite" className="min-h-[220px] p-7 md:p-10">
               <p className="text-sm font-semibold tracking-[0.12em] text-[#d6b85a]">{category}</p>
@@ -159,9 +183,10 @@ export default function Locations() {
                   <h4 className={`${cinzel} text-lg`}>{name}</h4>
                   <p className="text-sm text-[#b18a45]">{role}</p>
                   <p className="my-2 text-sm leading-relaxed text-[#18372b]/60">{bio}</p>
-                  <a href={`mailto:${active}@riseandrevival.org`} className="inline-flex items-center gap-2 text-sm text-[#18372b] hover:text-[#b18a45]">
+                  {/* <a href={`mailto:${active}@riseandrevival.org`} className="inline-flex items-center gap-2 text-sm text-[#18372b] hover:text-[#b18a45]">
                     Contact Branch <FaArrowRight aria-hidden />
-                  </a>
+                  </a> */}
+                  <ContactBranch phone={location.phone} />
                 </div>
               </article>
             ))}

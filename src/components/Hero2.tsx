@@ -30,9 +30,9 @@ export default function Hero() {
       id="story"
       className="relative flex min-h-svh bg-[#e8dcc4] p-5 text-[#22201c] md:p-10"
     >
-      <div className="relative flex w-full overflow-hidden rounded-3xl">
+      <div className="relative flex w-full overflow-hidden rounded-3xl max-md:flex-col max-md:bg-[#f7f6f3] max-md:pb-48">
         <video
-          className="absolute inset-0 h-full w-full object-cover object-right"
+          className="absolute inset-0 h-full w-full object-cover object-right max-md:static max-md:order-last max-md:mt-auto max-md:aspect-square max-md:h-auto"
           src="/tree_hero.mp4"
           autoPlay
           muted
@@ -42,18 +42,18 @@ export default function Hero() {
         />
 
         {/* Bottom padding keeps the words clear of the card */}
-        <div className="relative mx-auto w-full max-w-[1180px] px-5 pt-28 pb-56">
+        <div className="relative mx-auto w-full max-w-[1180px] px-5 pt-28 pb-56 max-md:pt-28 max-md:pb-2 max-md:text-center">
           <div className="max-w-[540px] transition duration-1000 starting:translate-y-5 starting:opacity-0">
             <h1>
               <span className="block font-[Cinzel,serif] text-sm font-semibold text-[#0b3d2e] md:text-base">
                 A generation
               </span>
-              <span className="mt-1 block font-['Cinzel',cursive] text-3xl leading-snug font-bold text-[#FFD700] md:text-5xl">
+              <span className="mt-1 block font-['Cinzel',cursive] text-3xl leading-snug font-bold text-[#FFD700] md:text-5xl max-md:text-[#8a6410]">
                 passionately pursuing God
               </span>
             </h1>
 
-            <blockquote className="mt-5 max-w-[34ch]">
+            <blockquote className="mt-5 max-w-[34ch] max-md:mx-auto">
               <p className="text-xs italic">“Won’t you revive us again, so your people can rejoice in you?”</p>
               <cite className="mt-1 block text-[11px] not-italic">Psalms 85:6</cite>
             </blockquote>

@@ -29,7 +29,7 @@ function Nav() {
         <a className="flex items-center gap-3" href="#story" aria-label="Rise and Revival home" onClick={closeMenu}>
           <img src="/logo.jpeg" alt="" className="size-11 rounded-full object-cover" />
           <span className="flex flex-col leading-tight">
-            <strong className="text-xs tracking-[0.25em] sm:text-sm">RISE &amp; REVIVAL</strong>
+            <strong className="text-xs tracking-[0.25em] sm:text-sm">RISE in REVIVAL</strong>
             <small className="text-[10px] tracking-[0.35em] text-[#8a5a36] uppercase">Ministry</small>
           </span>
         </a>
